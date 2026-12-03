@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>e-KYC for accounts and bookkeeping clients</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f1ee;--surface:#fff;--ink:#14201f;--muted:#4f6360;--line:#c9d9d4;--brand:#0e5a57;--brand-ink:#fff;--soft:#d6e9e3;--warn:#b3261e;--ok:#17743a;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1716;--surface:#142322;--ink:#e6f0ed;--muted:#9bb3ae;--line:#274240;--brand:#5fd0c6;--brand-ink:#06201e;--soft:#1b3330;--warn:#ff8a80;--ok:#6fdc97;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1716;--surface:#142322;--ink:#e6f0ed;--muted:#9bb3ae;--line:#274240;--brand:#5fd0c6;--brand-ink:#06201e;--soft:#1b3330;--warn:#ff8a80;--ok:#6fdc97;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+header{padding:20px 0 28px}
+header h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;max-width:14em}
+header p{color:var(--muted);max-width:42em;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.rail{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+@media(max-width:780px){.rail{position:static}}
+.rail h2{font-size:1.05rem;margin-bottom:12px}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{display:flex;gap:12px;padding:8px 0;position:relative;color:var(--muted)}
+.rail li:not(:last-child)::after{content:"";position:absolute;left:13px;top:36px;bottom:-6px;width:2px;background:var(--line)}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:600;background:var(--surface)}
+.rail li b{display:block;font-weight:600;color:var(--ink);font-size:.95rem}
+.rail li small{font-size:.8rem}
+.rail li.on .dot{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)}
+.rail li.done .dot{border-color:var(--ok);color:var(--ok)}
+.rail li.done .dot::before{content:"✓"}
+.rail li.done .dot span{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h2{font-size:1.6rem;margin-bottom:6px}
+.lede{color:var(--muted);margin:0 0 20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 14px}
+input,select{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible,.drop:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.err{color:var(--warn);font-size:.82rem;font-weight:500;min-height:1em;display:block;margin-top:4px}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;margin-bottom:14px;background:var(--bg)}
+.drop input{display:none}
+.drop.has{border-style:solid;border-color:var(--ok)}
+.drop strong{display:block}
+.drop span{color:var(--muted);font-size:.85rem}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+button{font:inherit;font-weight:600;padding:12px 20px;border-radius:999px;border:1.5px solid var(--brand);cursor:pointer;background:var(--brand);color:var(--brand-ink)}
+button.ghost{background:transparent;color:var(--brand)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.cam{aspect-ratio:4/3;max-width:360px;margin:0 auto 14px;border-radius:50%/42%;background:var(--soft);display:grid;place-items:center;text-align:center;padding:20px;border:3px solid var(--line);font-weight:600;transition:border-color .3s}
+.cam.run{border-color:var(--brand)}
+.cam.ok{border-color:var(--ok)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}
+.consent input{width:auto;margin:4px 0 0}
+.status{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);font-weight:600;font-size:.85rem}
+.ref{font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;font-weight:800;color:var(--brand);margin:8px 0 14px}
+.note{margin-top:28px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Become a bookkeeping client without visiting the office</h1>
+<p>Accounting firms must verify who their clients are before handling their books. Electronic Know Your Customer (e-KYC) does this online using your details, a government ID and a live selfie. This demo walks through each stage, from sign-up to your client file being opened.</p>
+</header>
+<div class="grid">
+<aside class="rail" aria-label="Verification progress">
+<h2>Verification steps</h2>
+<ol id="rail"></ol>
+</aside>
+<main class="card" id="card" aria-live="polite"></main>
+</div>
+<p class="note">Demo for a group project. No data is sent or stored; every check is simulated in your browser.</p>
+</div>
+<script>
+const steps=[
+{t:"Your details",s:"Owner details and address"},
+{t:"ID document",s:"Upload front and back"},
+{t:"Selfie check",s:"Liveness and face match"},
+{t:"Review",s:"Confirm and consent"},
+{t:"Result",s:"Reference and status"}];
+const S={i:0,d:{name:"",dob:"",email:"",phone:"",addr:"",idType:"National ID",idNo:"",front:"",back:"",live:false,consent:false},errs:{}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function rail(){$("#rail").innerHTML=steps.map((s,k)=>`<li class="${k<S.i?"done":k===S.i?"on":""}"><span class="dot"><span>${k+1}</span></span><div><b>${s.t}</b><small>${s.s}</small></div></li>`).join("")}
+function field(id,label,type="text",extra=""){return `<label>${label}<input id="${id}" type="${type}" value="${esc(S.d[id])}" ${extra}><span class="err" id="e-${id}">${S.errs[id]||""}</span></label>`}
+function nav(back,next,label="Continue"){return `<div class="actions">${back?`<button class="ghost" data-a="back">Back</button>`:"<span></span>"}<button data-a="next" id="nx">${label}</button></div>`}
+function render(){
+rail();const c=$("#card");let h="";
+if(S.i===0)h=`<h2>Tell us about yourself</h2><p class="lede">Enter your details exactly as they appear on your ID.</p>
+<div class="row">${field("name","Full name","text",'autocomplete="name"')}${field("dob","Date of birth","date")}</div>
+<div class="row">${field("email","Email","email",'autocomplete="email"')}${field("phone","Mobile number","tel",'autocomplete="tel"')}</div>
+${field("addr","Home or business address","text",'autocomplete="street-address"')}${nav(false)}`;
+if(S.i===1)h=`<h2>Upload your ID</h2><p class="lede">Use a clear, well-lit photo. All four corners should be visible.</p>
+<label>Document type<select id="idType">${["National ID","Passport","Driving licence","Business registration"].map(o=>`<option ${o===S.d.idType?"selected":""}>${o}</option>`).join("")}</select></label>
+${field("idNo","Document number")}
+<label class="drop ${S.d.front?"has":""}"><input type="file" accept="image/*" data-f="front"><strong>${S.d.front?"✓ "+esc(S.d.front):"Front of document"}</strong><span>Tap to choose a photo</span></label><span class="err">${S.errs.front||""}</span>
+<label class="drop ${S.d.back?"has":""}"><input type="file" accept="image/*" data-f="back"><strong>${S.d.back?"✓ "+esc(S.d.back):"Back of document"}</strong><span>Tap to choose a photo</span></label><span class="err">${S.errs.back||""}</span>
+${nav(true)}`;
+if(S.i===2)h=`<h2>Take a live selfie</h2><p class="lede">We confirm a real person is present and that your face matches the ID photo.</p>
+<div class="cam ${S.d.live?"ok":""}" id="cam">${S.d.live?"Liveness confirmed. Face matches ID.":"Camera preview appears here"}</div>
+<div style="text-align:center"><button id="go" ${S.d.live?"disabled":""}>Start liveness check</button></div><span class="err" style="text-align:center">${S.errs.live||""}</span>${nav(true)}`;
+if(S.i===3){const d=S.d;h=`<h2>Review and confirm</h2><p class="lede">Check everything is correct before we submit it for verification.</p>
+<dl><dt>Name</dt><dd>${esc(d.name)}</dd><dt>Date of birth</dt><dd>${esc(d.dob)}</dd><dt>Email</dt><dd>${esc(d.email)}</dd><dt>Mobile</dt><dd>${esc(d.phone)}</dd><dt>Address</dt><dd>${esc(d.addr)}</dd><dt>${esc(d.idType)}</dt><dd>${esc(d.idNo)}</dd><dt>Documents</dt><dd>Front and back uploaded</dd><dt>Selfie</dt><dd>Liveness passed</dd></dl>
+<label class="consent"><input type="checkbox" id="consent" ${d.consent?"checked":""}> I agree that my information and photos may be used to verify my identity, as set out in the privacy notice.</label><span class="err">${S.errs.consent||""}</span>${nav(true,true,"Submit for verification")}`}
+if(S.i===4){h=`<h2>Verifying your identity</h2><p class="lede">Automated checks are running.</p><p><span class="status" id="st">Checking document…</span></p><div id="out"></div>`}
+c.innerHTML=h;if(S.i===4)finish();
+}
+const rules={name:v=>v.trim().split(/\s+/).length>=2||"Enter your first and last name.",dob:v=>{if(!v)return"Choose your date of birth.";return (Date.now()-new Date(v))/31557600000>=18||"You must be 18 or older."},email:v=>/^\S+@\S+\.\S+$/.test(v)||"Enter a valid email, like name@example.com.",phone:v=>/^[+\d\s-]{8,15}$/.test(v)||"Enter 8 to 15 digits.",addr:v=>v.trim().length>=8||"Enter your full address.",idNo:v=>/^[A-Za-z0-9-]{5,}$/.test(v)||"Enter at least 5 letters or numbers."};
+function validate(keys){S.errs={};keys.forEach(k=>{const r=rules[k](S.d[k]);if(r!==true)S.errs[k]=r});return !Object.keys(S.errs).length}
+function sync(){document.querySelectorAll("input[type=text],input[type=email],input[type=tel],input[type=date],select").forEach(e=>{if(e.id)S.d[e.id]=e.value})}
+$("#card").addEventListener("click",e=>{
+const a=e.target.dataset.a;
+if(e.target.id==="go"){liveness();return}
+if(!a)return;sync();
+if(a==="back"){S.i--;S.errs={};render();return}
+let ok=true;
+if(S.i===0)ok=validate(["name","dob","email","phone","addr"]);
+if(S.i===1){ok=validate(["idNo"]);if(!S.d.front){S.errs.front="Upload the front of your document.";ok=false}if(!S.d.back){S.errs.back="Upload the back of your document.";ok=false}}
+if(S.i===2&&!S.d.live){S.errs.live="Complete the liveness check to continue.";ok=false}
+if(S.i===3){S.d.consent=$("#consent").checked;if(!S.d.consent){S.errs.consent="Tick the box to give your consent.";ok=false}}
+if(ok){S.errs={};S.i++}
+render();
+});
+$("#card").addEventListener("change",e=>{if(e.target.dataset.f){const f=e.target.files[0];if(f){sync();S.d[e.target.dataset.f]=f.name;render()}}});
+function liveness(){
+const cam=$("#cam"),go=$("#go");go.disabled=true;cam.classList.add("run");
+const p=["Look straight at the camera","Turn your head slowly left","Blink twice","Matching face to ID…"];let k=0;cam.textContent=p[0];
+const t=setInterval(()=>{k++;if(k<p.length){cam.textContent=p[k]}else{clearInterval(t);S.d.live=true;S.errs={};render()}},1100)}
+function finish(){
+const msgs=["Checking document…","Matching face to ID photo…","Screening against sanctions lists…"];let k=0;
+const t=setInterval(()=>{k++;if(k<msgs.length){$("#st").textContent=msgs[k]}else{clearInterval(t);
+const ref="KYC-"+Math.random().toString(36).slice(2,8).toUpperCase();
+$("#st").textContent="Approved";
+$(".card h2,#card h2").textContent="You’re verified";
+$("#card .lede").textContent="Your client file is open and your accountant can start on your books.";
+$("#out").innerHTML=`<div class="ref">${ref}</div><p>Keep this reference number. A confirmation has been sent to ${esc(S.d.email)}.</p><button class="ghost" id="rs">Start over</button>`;
+$("#rs").onclick=()=>{Object.assign(S.d,{name:"",dob:"",email:"",phone:"",addr:"",idNo:"",front:"",back:"",live:false,consent:false});S.i=0;render()};rail()}},1200)}
+render();
+</script>
+</body>
+</html>
